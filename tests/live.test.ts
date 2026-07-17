@@ -1,8 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
-import { GatewayMode, TBPlusSDK, PaymentMethod, SimpleStatus } from "../src";
+import {
+  GatewayMode,
+  TBPlusSDK,
+  TBPlusLogger,
+  PaymentMethod,
+  SimpleStatus,
+} from "../src";
 import dotenv from "dotenv";
 import { getAvailable } from "../src/helpers";
-import { TBPlusLogger } from "../src/logger";
 
 dotenv.config();
 
@@ -17,7 +22,6 @@ describe("TBPlusSDK tests on live", () => {
     const sdk = new TBPlusSDK(
       process.env.API_KEY as string,
       process.env.API_SECRET as string,
-      "192.0.2.123",
     );
     const { data, error } = await sdk.getPaymentMethods();
     expect(error).toBeUndefined();
@@ -32,7 +36,6 @@ describe("TBPlusSDK tests on live", () => {
     const sdk = new TBPlusSDK(
       process.env.API_KEY as string,
       process.env.API_SECRET as string,
-      "192.0.2.123",
       {},
       new TestLogger(),
     );
@@ -75,7 +78,6 @@ describe("TBPlusSDK tests on live", () => {
     const sdk = new TBPlusSDK(
       process.env.API_KEY as string,
       process.env.API_SECRET as string,
-      "192.0.2.123",
     );
     const { data, error } = await sdk.createPayment(
       {

@@ -19,3 +19,26 @@ To generate new types after OpenAPI structure has been changed please run
 ```
 npx openapi-typescript ./tatrapayplus_api_sandbox.json -o ./src/paths.d.ts
 ```
+
+# Logging
+
+`TBPlusLogger` is exported from the package and can be subclassed to customize log output:
+
+```typescript
+import { TBPlusSDK, TBPlusLogger } from "@tatrabanka/tatrapayplus-node";
+
+class ConsoleLogger extends TBPlusLogger {
+  protected writeLine(line: string): void {
+    console.log("[ConsoleLogger]", line);
+  }
+}
+
+const logger = new ConsoleLogger();
+const sdk = new TBPlusSDK(API_KEY, API_SECRET, {}, logger);
+```
+
+Pass `false` to the logger constructor to disable masking of sensitive fields:
+
+```typescript
+const logger = new TBPlusLogger(false);
+```

@@ -15,6 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 export * from "./enums";
+export { TBPlusLogger } from "./logger";
 
 export class TBPlusSDK {
   private clientId: string;
