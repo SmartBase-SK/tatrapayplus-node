@@ -10,11 +10,11 @@
     "test:watch": "vitest --watch",
     "test:coverage": "vitest --coverage"
   },
-  "homepage": "https://github.com/SmartBase-SK/tatrapayplus-node/",
+  "homepage": "https://github.com/tatrabanka/tatrapayplus-node/",
   "author": "",
   "repository": {
     "type": "git",
-    "url": "git@github.com:SmartBase-SK/tatrapayplus-node.git"
+    "url": "git@github.com:tatrabanka/tatrapayplus-node.git"
   },
   "engines": {
     "node": ">=18.0.0"
